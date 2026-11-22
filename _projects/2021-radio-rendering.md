@@ -1,4 +1,3 @@
-
 ---
 layout: project
 title: Fluid Mechanical Dissection
@@ -33,5 +32,3 @@ We are dissecting a Waterpik water flosser and explaining the fluid mechanical c
 ## Fluid Mechanics
 
 <a id="fluid-mechanics"></a>
-
----
