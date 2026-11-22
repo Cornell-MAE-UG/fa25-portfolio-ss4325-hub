@@ -4,7 +4,7 @@ layout: project
 title: Fluid Mechanical Dissection
 description: Dissection and inspection of a Waterpik water flosser
 technologies: [Jekyll, Markdown, Fluid Mechanics]
-image: assets/images/fluids_FMD.heic
+image: assets/images/fluids_FMD.jpg
 ---
 
 <div style="border:1px solid #ddd; border-radius:10px; padding:1rem 1.25rem; margin:1rem 0 1.5rem 0; background:#fafafa;">
