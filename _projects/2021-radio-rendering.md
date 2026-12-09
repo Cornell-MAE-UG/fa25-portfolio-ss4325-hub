@@ -31,6 +31,30 @@ We are dissecting a Waterpik water flosser and explaining the fluid mechanical c
 
 ## Tear Down Videos
 
+## Tear Down Videos
+
+<div style="clear:both; text-align:center; margin:2rem 0;">
+
+  <h3>Video 1: Water Flosser Teardown</h3>
+
+  <iframe
+    style="width:100%; max-width:560px; aspect-ratio:16/9; border:0; border-radius:8px;"
+    src="https://www.youtube.com/embed/GelAix6mYSY"
+    title="Waterflosser Teardown"
+    allowfullscreen>
+  </iframe>
+
+  <h3 style="margin-top:2rem;">Video 2: Fluid Mechanics</h3>
+
+  <iframe
+    style="width:100%; max-width:560px; aspect-ratio:16/9; border:0; border-radius:8px;"
+    src="https://www.youtube.com/embed/_jasDWaI2iA"
+    title="Fluid Mechanics of the Water Flosser"
+    allowfullscreen>
+  </iframe>
+
+</div>
+
 <a id="tear-down-videos"></a>
 
 ---
