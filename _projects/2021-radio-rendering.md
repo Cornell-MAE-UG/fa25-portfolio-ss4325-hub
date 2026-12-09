@@ -1,6 +1,6 @@
 ---
 layout: project
-title: Fluid Mechanical Dissection
+title: MAE 3260 FMD
 description: Dissection and inspection of a Waterpik water flosser
 technologies: [Jekyll, Markdown, Fluid Mechanics]
 image: assets/images/fluids_FMD.jpg
@@ -23,7 +23,7 @@ image: assets/images/fluids_FMD.jpg
 
 ## Overview
 
-We are dissecting a Waterpik water flosser and explaining the fluid mechanical components that allow it to work.
+For our MAE 3230 Fluid Mechanical Dissection project, we took apart a Waterpik water flosser to understand how it generates a pressurized, pulsating stream of water. We traced the fluid path from the reservoir to the nozzle and examined how the reciprocating piston pump and internal valves control water flow. Using measurements of the internal components, we calculated the theoretical flow rate, nozzle exit velocity, and Reynolds number. We also looked at how the recirculation channel allows users to adjust the output pressure without changing the motor speed.
 
 <a id="overview"></a>
 
@@ -53,8 +53,6 @@ We are dissecting a Waterpik water flosser and explaining the fluid mechanical c
 
 
 </div>
-
-For our MAE 3230 Fluid Mechanical Dissection project, we took apart a Waterpik water flosser to understand how it generates a pressurized, pulsating stream of water. We traced the fluid path from the reservoir to the nozzle and examined how the reciprocating piston pump and internal valves control water flow. Using measurements of the internal components, we calculated the theoretical flow rate, nozzle exit velocity, and Reynolds number. We also looked at how the recirculation channel allows users to adjust the output pressure without changing the motor speed.
 
 <a id="tear-down-videos"></a>
 
