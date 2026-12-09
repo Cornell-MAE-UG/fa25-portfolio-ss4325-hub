@@ -94,18 +94,22 @@ footer {
 .highlight .p { color: #89ddff; }
 .highlight .o { color: #ff5370; }
 
-.profile-image {
-  float: left;
-  margin: 20px 25px 25px 0;
-  width: 150px;
-  vertical-align: top;
+.project-image {
+  display: block;
+  float: none;
+  margin: 20px auto 25px auto;
+  max-width: 100%;
+  width: 200px;
+  height: auto;
 }
 
 .project-image {
-  float: left;
-  margin: 20px 25px 25px 0;
-  max-width: 200px;
-  vertical-align: top;
+  display: block;
+  float: none;
+  margin: 20px auto 25px auto;
+  max-width: 100%;
+  width: 200px;
+  height: auto;
 }
 
 .inline-image {
