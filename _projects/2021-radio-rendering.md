@@ -51,14 +51,17 @@ We are dissecting a Waterpik water flosser and explaining the fluid mechanical c
     allowfullscreen>
   </iframe>
 
-For our MAE 3230 Fluid Mechanical Dissection project, we took apart a Waterpik water flosser to understand how it generates a pressurized, pulsating stream of water. We traced the fluid path from the reservoir to the nozzle and examined how the reciprocating piston pump and internal valves control water flow. Using measurements of the internal components, we calculated the theoretical flow rate, nozzle exit velocity, and Reynolds number. We also looked at how the recirculation channel allows users to adjust the output pressure without changing the motor speed.
 
 </div>
+
+For our MAE 3230 Fluid Mechanical Dissection project, we took apart a Waterpik water flosser to understand how it generates a pressurized, pulsating stream of water. We traced the fluid path from the reservoir to the nozzle and examined how the reciprocating piston pump and internal valves control water flow. Using measurements of the internal components, we calculated the theoretical flow rate, nozzle exit velocity, and Reynolds number. We also looked at how the recirculation channel allows users to adjust the output pressure without changing the motor speed.
 
 <a id="tear-down-videos"></a>
 
 ---
 
 ## Group
+
+I worked with Alex, Eli, Jackie, and Tyler as Team Pinto. We dissected the water flosser during our discussion sections. To prepare for the presentation, we met outside of class and divided up the different topics, including the overall system mechanics, relevant fluid mechanics equations, and reasoning behind the design of individual components. We combined our research and calculations into a single presentation and filmed the video together.
 
 <a id="group"></a>
