@@ -19,16 +19,22 @@ image: assets/images/fluids_FMD.jpg
 
 </div>
 
+---
+
+## Overview
+
 We are dissecting a Waterpik water flosser and explaining the fluid mechanical components that allow it to work.
 
----
-
-## Dissection Process
-
-<a id="dissection-process"></a>
+<a id="overview"></a>
 
 ---
 
-## Fluid Mechanics
+## Tear Down Videos
 
-<a id="fluid-mechanics"></a>
+<a id="tear-down-videos"></a>
+
+---
+
+## Group
+
+<a id="group"></a>
