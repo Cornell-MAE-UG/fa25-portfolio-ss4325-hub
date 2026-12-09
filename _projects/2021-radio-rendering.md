@@ -31,8 +31,6 @@ We are dissecting a Waterpik water flosser and explaining the fluid mechanical c
 
 ## Tear Down Videos
 
-## Tear Down Videos
-
 <div style="clear:both; text-align:center; margin:2rem 0;">
 
   <h3>Video 1: Water Flosser Teardown</h3>
@@ -52,6 +50,8 @@ We are dissecting a Waterpik water flosser and explaining the fluid mechanical c
     title="Fluid Mechanics of the Water Flosser"
     allowfullscreen>
   </iframe>
+
+For our MAE 3230 Fluid Mechanical Dissection project, we took apart a Waterpik water flosser to understand how it generates a pressurized, pulsating stream of water. We traced the fluid path from the reservoir to the nozzle and examined how the reciprocating piston pump and internal valves control water flow. Using measurements of the internal components, we calculated the theoretical flow rate, nozzle exit velocity, and Reynolds number. We also looked at how the recirculation channel allows users to adjust the output pressure without changing the motor speed.
 
 </div>
 
