@@ -3,7 +3,8 @@ layout: project
 title: MAE 3070 Final Project
 description: Final Project
 technologies: [Jekyll, Markdown, CAD, Granta]
-image: assets/images/ThumbnailODP5.png
+image: assets/images/wrench-final-normal-stress.png
+
 ---
 
 <div style="border:1px solid #ddd; border-radius:10px; padding:1rem 1.25rem; margin:1rem 0 1.5rem 0; background:#fafafa;">
@@ -11,7 +12,6 @@ image: assets/images/ThumbnailODP5.png
   <p style="margin-bottom:0.5rem;">Use the links below to jump directly to each portfolio milestone.</p>
   <ul style="margin-bottom:0;">
     <li><a href="#Reflection">Reflection</a></li>
-    <li><a href="#functional-prototype">Functional Prototype</a></li>
   </ul>
 </div>
 
