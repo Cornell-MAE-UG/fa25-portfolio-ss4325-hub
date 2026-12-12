@@ -54,7 +54,7 @@ footer {
 }
 
 .container {
-  max-width: 600px;
+  max-width: 900px;
 }
 
 .project-item img {
@@ -202,4 +202,7 @@ footer {
   transform: translateX(-4px);
 }
 
-
+main.container img {
+  max-width: 100%;
+  height: auto;
+}
