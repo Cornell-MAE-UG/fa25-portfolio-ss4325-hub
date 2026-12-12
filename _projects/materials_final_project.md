@@ -100,7 +100,7 @@ The final design has an overall length of 17" (16" from the center of the drive 
 
 #### 2. Material and Relevant Mechanical Properties
 
-I selected D6AC quenched and tempered steel because it had higher fracture toughness than 300 (another material I was considering) at a comparable material cost. Its fracture resistance addressed one of the main limitations of the baseline design while retaining sufficient strength and fatigue resistance for the baseline handle calculations.
+I selected D6AC quenched and tempered steel because it had a higher fracture toughness at a comparable material cost. Its fracture resistance addressed one of the main limitations of the baseline design while retaining sufficient strength and fatigue resistances.
 
 Granta provided ranges for the material properties. I used the upper bound of Young's modulus, the lower bounds of the strength properties, fracture toughness and fatigue strength, and the midpoint of Poisson's ratio and density to be conservative with the requirements. 
 
@@ -116,6 +116,7 @@ Granta provided ranges for the material properties. I used the upper bound of Yo
 | Density | 0.285 lb/in³ |
 | Average material price | \$0.7915/lb |
 
+<br>
 
 **MATLAB Design iterations**
 
