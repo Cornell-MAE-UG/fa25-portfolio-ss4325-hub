@@ -10,6 +10,14 @@ image: assets/images/sphero-dissection.png
 
 For our MAE 3260 (System Dynamics) final project, we dissected and developed a dynamic model of a Sphero SPRK+ spherical robot. Our goal was to understand its internal driving mechanism, characterize its open-loop response, and develop a feedback controller to improve its performance.
 
+## Full Project Report
+
+<iframe
+  src="{{ site.baseurl }}assets/images/MAE3260_Final_Report.docx_(1).pdf"
+  width="100%"
+  height="800px"
+  style="border: 1px solid #ddd;">
+</iframe>
 
 ---
 
