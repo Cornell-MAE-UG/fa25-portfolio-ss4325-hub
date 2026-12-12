@@ -9,7 +9,7 @@ image: assets/images/wrench-final-normal-stress.png
 
 <div style="border:1px solid #ddd; border-radius:10px; padding:1rem 1.25rem; margin:1rem 0 1.5rem 0; background:#fafafa;">
   <h2 style="margin-top:0;">Project Navigation</h2>
-  <p style="margin-bottom:0.5rem;">Use the links below to jump directly to each portfolio milestone.</p>
+  <p style="margin-bottom:0.5rem;">Links below jump to each section.</p>
   <ul style="margin-bottom:0;">
     <li><a href="#BaselineDesign">Baseline Design</a></li>
     <li><a href="#ImprovedDesign">Improved Design</a></li>
@@ -19,6 +19,8 @@ image: assets/images/wrench-final-normal-stress.png
 
 ---
 ## <a id="BaselineDesign"></a>5.1 The Baseline Design
+
+<br>
 
 ### 5.1.1 Results
 
@@ -42,6 +44,8 @@ I modeled the handle as a 16" long rectangular cantilever beam. The applied torq
 | Crack growth safety factor | Xₖ = Kᵢ꜀/(Yσ√(πa)) |
 | Fatigue safety factor | Xₛ = S_f/σ_a |
 
+<br>
+
 #### Results
 
 | Parameter | Baseline hand calculation | Requirement | Result |
@@ -53,6 +57,8 @@ I modeled the handle as a 16" long rectangular cantilever beam. The applied torq
 | Fatigue safety factor | 4.22 | ≥ 1.5 | Pass |
 
 The baseline design satisfied the strength and fatigue requirements but failed the deflection and crack growth requirements.
+
+<br><br>
 
 #### 2. FEM Calculation Results
 
@@ -66,7 +72,6 @@ The baseline design satisfied the strength and fatigue requirements but failed t
 ![Baseline deformation contour]({{ '/assets/images/wrench-baseline-deformation.png' | relative_url }})
 
 *Figure 3. Total deformation of the baseline design.*
-
 
 <br>
 
@@ -84,6 +89,8 @@ The FEM deformation was about 10.1% higher than the hand calculation. One possib
 
 ## <a id="ImprovedDesign"></a>5.2 Your Design
 
+<br>
+
 ### 5.2.1 Results
 
 #### 1. CAD Model and Key Dimensions
@@ -97,6 +104,8 @@ The final design has an overall length of 17" (16" from the center of the drive 
 ![Dimensioned CAD model]({{ '/assets/images/wrench-final-dimensions.png' | relative_url }})
 
 *Figure 5. Key dimensions of the improved torque wrench, in inches.*
+
+<br><br>
 
 #### 2. Material and Relevant Mechanical Properties
 
@@ -129,6 +138,8 @@ Granta provided ranges for the material properties. I used the upper bound of Yo
 | Crack growth safety factor | 1.06 | 4.00 | 2.28 |
 | Fatigue safety factor | 4.22 | 3.43 | 1.96 |
 
+<br><br>
+
 #### 3. FEM Loads and Boundary Conditions
 
 I set four faces in the upper 0.40 in of the drive to 0 displacement boundary condition and applied a force of 37.5 lbf at the load point, 16 in from the drive center. The same meshing element sizes were used from the previous example.
@@ -137,11 +148,15 @@ I set four faces in the upper 0.40 in of the drive to 0 displacement boundary co
 
 *Figure 6. Schematic of the applied force and constrained drive.*
 
+<br><br>
+
 #### 4. FEM Maximum Normal Stress Contour
 
 ![Improved design normal stress contour]({{ '/assets/images/wrench-final-normal-stress.png' | relative_url }})
 
 *Figure 7. Normal stress in the x-direction for the improved design.*
+
+<br><br>
 
 #### 5. Summary of FEM Stress and Deflection Results
 
@@ -193,6 +208,8 @@ Using the maximum absolute normal stress of 65.384 ksi from the initial FEM cont
 | Crack growth SF | 2.28 | 2.17 | ≥ 2 |
 | Fatigue SF | 1.96 | 1.87 | ≥ 1.5 |
 
+<br><br>
+
 #### 6. Weight, Cost, Recyclability, Machinability, and Corrosion Resistance
 
 | Property | Final design |
@@ -208,6 +225,8 @@ Using the maximum absolute normal stress of 65.384 ksi from the initial FEM cont
 The final design was approximately 15% lighter than the 1.044 lb baseline. The raw material cost was calculated by multiplying the final mass by the midpoint of the Granta price range, $0.7915/lb. This estimate does not include machining, heat treatment, coating, packaging, or shipping costs.
 
 ---
+
+<br>
 
 ### <a id="Reflection"></a>5.2.2 Reflection
 
