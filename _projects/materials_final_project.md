@@ -11,29 +11,18 @@ image: assets/images/wrench-final-normal-stress.png
   <h2 style="margin-top:0;">Project Navigation</h2>
   <p style="margin-bottom:0.5rem;">Use the links below to jump directly to each portfolio milestone.</p>
   <ul style="margin-bottom:0;">
+    <li><a href="#BaselineDesign">Baseline Design</a></li>
+    <li><a href="#ImprovedDesign">Improved Design</a></li>
     <li><a href="#Reflection">Reflection</a></li>
   </ul>
 </div>
 
 ---
-## <a id="Overview"></a>Project Overview
+## <a id="BaselineDesign"></a>5.1 The Baseline Design
 
-For the final project in MAE 3270: Mechanics of Combined Loading, I designed a non-ratcheting, horizontally indicating torque wrench with a 3/8-inch drive rated for 600 in-lbf. The goal was to increase the sensitivity of the wrench by maximizing the deflection of its handle while maintaining sufficient resistance to yielding, crack growth, and fatigue. I used MATLAB to perform analytical calculations and iterate the design, Granta EduPack to compare materials, CAD to model the wrench, and ANSYS Mechanical to evaluate its stress and deformation.
+### 5.1.1 Results
 
-| Design requirement | Target |
-| --- | ---: |
-| Rated torque | 600 in-lbf |
-| Drive center to load point | 16 in |
-| Load point deflection | ≥ 1 in |
-| Strength safety factor | ≥ 2 |
-| Crack growth safety factor | ≥ 2 |
-| Fatigue safety factor | ≥ 1.5 |
-| Fatigue life | 100,000 fully reversed cycles (R = −1) |
-| Assumed crack depth | 0.04 in |
-
----
-
-## <a id="BaselineDesign"></a>Baseline Design
+#### 1. Hand Calculation Results
 
 The baseline design consisted of a rectangular M42 steel handle with a width of 0.45 in, a thickness of 0.50 in, and a distance of 16 in from the center of the drive to the load point.
 
@@ -41,9 +30,7 @@ The baseline design consisted of a rectangular M42 steel handle with a width of 
 
 *Figure 1. CAD model of the baseline torque wrench.*
 
-### Hand Calculations
-
-I modeled the handle as a rectangular cantilever beam subjected to a lateral force. The applied torque of 600 in-lbf corresponds to a force of 37.5 lbf at the load point. The equations used in MATLAB were:
+I modeled the handle as a rectangular cantilever beam subjected to a lateral force. The design is rated for 600 in-lbf and the target load point deflection is at least 1 in, with strength and crack growth safety factors of at least 2 and a fatigue safety factor of at least 1.5 over 100,000 fully reversed cycles. The applied torque of 600 in-lbf corresponds to a force of 37.5 lbf at the load point. The equations used in MATLAB were:
 
 | Parameter | Equation |
 | --- | --- |
@@ -67,7 +54,7 @@ Here, h is the handle width, b is its thickness, E is Young's modulus, S is the 
 
 The baseline design satisfied the strength and fatigue requirements but failed the deflection and crack growth requirements.
 
-### Finite Element Analysis
+#### 2. FEM Calculation Results
 
 I imported the baseline CAD model into ANSYS Mechanical and performed a static structural analysis. The upper 0.40 in of the drive was constrained, and a lateral force of 37.5 lbf was applied at the load point to produce the rated torque.
 
@@ -79,22 +66,28 @@ I imported the baseline CAD model into ANSYS Mechanical and performed a static s
 
 *Figure 3. Total deformation of the baseline design.*
 
-| Parameter | Hand calculation | FEM result | Difference relative to hand calculation |
-| --- | ---: | ---: | ---: |
-| Maximum tensile normal stress | 35.56 ksi | 79.835 ksi | +124.5% |
-| Load-end deformation | 0.4214 in | 0.46389 in | +10.1% |
+| Parameter | FEM result |
+| --- | ---: |
+| Maximum tensile normal stress (anywhere in the model) | 79.835 ksi |
+| Load-end total deformation | 0.46389 in |
 
-### Comparison of Hand and FEM Calculations
+### 5.1.2 Questions
 
-**Normal stress:** The maximum normal stress from FEM was considerably higher than the analytical result. The hand calculations assume a uniform cantilever beam, whereas the FEM model includes the geometry of the drive and the stress concentrations near the connection between the drive and the handle. This is where the maximum normal stress occurred in the FEM contour.
+#### 1. Comparison of FEM and Hand-Calculated Maximum Normal Stresses
 
-**Displacement:** The FEM deformation was about 10.1% higher than the analytical prediction. One likely reason is that the beam model assumes a perfectly fixed handle at the drive center, while the FEM model includes deformation of the drive and the surrounding geometry. Both calculations indicated that the baseline design did not meet the minimum deflection requirement.
+The FEM maximum tensile normal stress of 79.835 ksi was 124.5% higher than the hand-calculated stress of 35.56 ksi. The hand calculations assume a uniform cantilever beam, whereas the FEM model includes the geometry of the drive and the stress concentrations near the connection between the drive and the handle. This is where the maximum normal stress occurred in the FEM contour.
+
+#### 2. Comparison of FEM and Hand-Calculated Displacements
+
+The FEM deformation was about 10.1% higher than the analytical prediction. One likely reason is that the beam model assumes a perfectly fixed handle at the drive center, while the FEM model includes deformation of the drive and the surrounding geometry. Both calculations indicated that the baseline design did not meet the minimum deflection requirement.
 
 ---
 
-## <a id="ImprovedDesign"></a>Improved Design
+## <a id="ImprovedDesign"></a>5.2 Your Design
 
-### CAD Model and Design Iterations
+### 5.2.1 Results
+
+#### 1. CAD Model and Key Dimensions
 
 I first changed the material from M42 steel to D6AC quenched and tempered steel while keeping the original geometry. This increased the fracture safety factor from 1.06 to 4.00, but the predicted deflection was still below 1 in. I then reduced the handle width from 0.45 in to 0.34 in, keeping the thickness and distance from the drive to the load point constant.
 
@@ -117,7 +110,7 @@ Reducing the width was particularly effective because deflection is inversely pr
 | Local head width | — | 0.540 in |
 | Local head length | — | 1.375 in |
 
-### Material Selection
+#### 2. Material and Relevant Mechanical Properties
 
 I considered aluminum 2618A-T6, ASTM A53 Grade B steel, AISI 1340 oil quenched and tempered steel, 300M high-carbon steel, and D6AC steel in Granta EduPack. I selected D6AC quenched and tempered steel because it had higher fracture toughness than 300M at a comparable material cost. Its fracture resistance addressed one of the main limitations of the baseline design while retaining sufficient strength and fatigue resistance for the preliminary handle calculations.
 
@@ -134,7 +127,7 @@ Granta provided ranges for the material properties. I used the upper bound of Yo
 | Material price range | $0.662–$0.921/lb |
 | Average material price | $0.7915/lb |
 
-### Analytical Design Results
+**Analytical design iterations**
 
 | Parameter | M42 baseline | D6AC, original geometry | D6AC, improved geometry |
 | --- | ---: | ---: | ---: |
@@ -147,7 +140,7 @@ Granta provided ranges for the material properties. I used the upper bound of Yo
 
 The final uniform-handle calculation met the deflection, crack growth, and fatigue targets and exceeded the strength safety factor target when using the supplied tensile strength input. For a ductile steel, the yield strength must be confirmed separately to establish the yield safety factor. The hand calculations do not capture the multiaxial stress state in the drive or the local geometry of the wider head.
 
-### FEM Loads and Boundary Conditions
+#### 3. FEM Loads and Boundary Conditions
 
 I performed a static structural analysis of the improved design in ANSYS Mechanical using the same loading and boundary conditions as the baseline. I constrained the upper 0.40 in of the drive and applied a lateral force of 37.5 lbf at the load point, 16 in from the drive center. Young's modulus and Poisson's ratio were entered in ANSYS to model the elastic behavior of D6AC steel. The mesh was refined locally around the drive.
 
@@ -155,11 +148,13 @@ I performed a static structural analysis of the improved design in ANSYS Mechani
 
 *Figure 6. Schematic of the applied force and constrained drive.*
 
-### FEM Stress and Deformation Results
+#### 4. FEM Maximum Normal Stress Contour
 
 ![Improved design normal stress contour]({{ '/assets/images/wrench-final-normal-stress.png' | relative_url }})
 
 *Figure 7. Normal stress in the x-direction for the improved design, before adaptive stress refinement.*
+
+#### 5. Summary of FEM Stress and Deflection Results
 
 ![Improved design total deformation contour]({{ '/assets/images/wrench-final-deformation.png' | relative_url }})
 
@@ -176,7 +171,7 @@ I performed a static structural analysis of the improved design in ANSYS Mechani
 
 The maximum deformation occurred at the loaded end of the wrench and exceeded the required 1 in. The maximum absolute normal stress from the initial contour was about 5.0% higher than the analytical bending stress. However, the global maximum normal stress increased during adaptive mesh refinement and did not converge, so the initial contour should not be interpreted as a verified global stress limit.
 
-### Mesh Convergence
+**Mesh convergence and handle stress**
 
 ![Deformation mesh convergence]({{ '/assets/images/wrench-deformation-convergence.png' | relative_url }})
 
@@ -210,7 +205,7 @@ To better understand the bending stress in the handle, I evaluated normal stress
 
 The maximum stress along this path was 58.689 ksi, approximately 5.8% below the analytical prediction of 62.28 ksi. This provided a useful comparison with the cantilever beam model but did not establish convergence of the global stress.
 
-### Safety Factors and Design Assessment
+**Safety factors and design assessment**
 
 Using the maximum absolute normal stress of 65.384 ksi from the initial FEM contour, I repeated the simplified uniaxial safety factor calculations used in MATLAB.
 
@@ -221,15 +216,9 @@ Using the maximum absolute normal stress of 65.384 ksi from the initial FEM cont
 | Crack growth SF | 2.28 | 2.17 | ≥ 2 |
 | Fatigue SF | 1.96 | 1.87 | ≥ 1.5 |
 
-These stress-based safety factors are preliminary estimates based on uniaxial bending and the initial contour. They are not verified safety factors for the entire wrench.
+These stress-based safety factors are preliminary estimates based on uniaxial bending and the initial contour. They are not verified safety factors for the entire wrench. A separate stress check near the drive also exceeded the allowable strength stress even when using the supplied 220 ksi tensile strength as an upper bound for yield. The required yield safety factor for the complete wrench therefore has not been demonstrated. Further investigation of the localized drive stresses and confirmation of the material yield strength are needed.
 
-![Equivalent stress contour for the improved design]({{ '/assets/images/wrench-final-equivalent-stress.png' | relative_url }})
-
-*Figure 12. Equivalent (von Mises) stress for the improved design.*
-
-The equivalent stress contour also indicated a localized peak of 167.81 ksi near the drive. The peak requires additional investigation because the drive experiences torsional and multiaxial loading. A more detailed analysis of this region and confirmation of the material yield strength would be necessary to verify the required safety factors for the complete design. The improved design nevertheless met the deflection target and demonstrated the intended improvement in handle flexibility and preliminary fracture resistance.
-
-### Environmental and Economic Factors
+#### 6. Weight, Cost, Recyclability, Machinability, and Corrosion Resistance
 
 | Property | Final design |
 | --- | ---: |
@@ -245,13 +234,21 @@ The final design was approximately 15% lighter than the 1.044 lb analytical base
 
 ---
 
-## <a id="Reflection"></a>Reflection
+### <a id="Reflection"></a>5.2.2 Reflection
+
+#### 1. Other Environmental, Economic, Safety, and Aesthetic Factors
 
 Other environmental factors I would consider include the potential toxicity of corrosion-resistant coatings, recyclability, and the environmental impact of packaging and shipping. Economic factors would include production and machining costs as well as the tool's service life. For safety, a maximum torque marking and a slip-resistant grip would be useful. Making the grip comfortable and giving the wrench a polished appearance could also improve customer satisfaction.
 
+#### 2. Additional Information, Knowledge, and Skills Needed
+
 Additional information I would need includes manufacturing and shipping costs, the appropriate sequence of machining and heat treatment, and the required manufacturing tolerances. I would also need to understand the safety guidelines and testing requirements associated with selling this type of product.
 
+#### 3. How I Would Acquire the Required Knowledge and Skills
+
 To obtain this information, I would consult engineering handbooks and standards related to heat treatment and machining. I would also speak with machinists, engineers working on similar products, and material suppliers. Visiting a machine shop that works with the same material or manufactures similar tools would help me understand the actual production process and its limitations.
+
+#### 4. Importance of Lifelong Learning
 
 I think lifelong learning is essential for engineers because technology, materials, standards, and regulations are constantly changing. New projects also introduce unfamiliar problems that require new knowledge and skills. Engineering failures can have serious consequences for others, so continuing to learn is important to keeping people safe. I envision myself staying informed about new developments, taking time to learn unfamiliar topics, and reflecting on failures so that I can improve my future designs.
 
