@@ -144,7 +144,7 @@ Granta provided ranges for the material properties. I used the upper bound of Yo
 
 I set four faces in the upper 0.40 in of the drive to 0 displacement boundary condition and applied a force of 37.5 lbf at the load point, 16 in from the drive center. The same meshing element sizes were used from the previous example.
 
-![FEM loading and boundary conditions]({{ '/assets/images/wrench-boundary-conditions.svg' | relative_url }})
+![FEM loading and boundary conditions]({{ 'assets/images/wrench-boundary-conditions.png' | relative_url }})
 
 *Figure 6. Schematic of the applied force and constrained drive.*
 
