@@ -1,6 +1,6 @@
 ---
 layout: project
-title: MAE 3070 Final Project
+title: MAE 3270 Final Project
 description: Final Project
 technologies: [Jekyll, Markdown, CAD, Granta]
 image: assets/images/wrench-final-normal-stress.png
