@@ -72,11 +72,11 @@ The baseline design satisfied the strength and fatigue requirements but failed t
 
 ### 5.1.2 Questions
 
-#### 1. Comparison of FEM and Hand-Calculated Maximum Normal Stresses
+#### 1.
 
 The FEM maximum normal stress of 79.835 ksi was 124.5% higher than the hand-calculated stress of 35.56 ksi. The hand calculations assume a uniform cantilever beam, whereas the FEM model includes the geometry of the drive. This means it includes mutiaxial loading and stress concentrations near the connection between the drive and the handle. This is where the maximum normal stress occurred in the FEM contour. Therefore, may account for the increased stress concentration in the FEM model.
 
-#### 2. Comparison of FEM and Hand-Calculated Displacements
+#### 2. 
 
 The FEM deformation was about 10.1% higher than the hand calculation. One possible reason is that the beam model assumes a cantilevered beam with no drive, while the FEM model includes deformation of the drive base. This may add to the increased deformation at the load tip for the FEM model.
 
@@ -210,19 +210,19 @@ The final design was approximately 15% lighter than the 1.044 lb baseline. The r
 
 ### <a id="Reflection"></a>5.2.2 Reflection
 
-#### 1. Other Environmental, Economic, Safety, and Aesthetic Factors
+#### 1. 
 
 Other environmental factors I would consider include the potential toxicity of corrosion-resistant coatings, recyclability, and the environmental impact of packaging and shipping. Economic factors would include production and machining costs as well as the tool's service life. For safety, a maximum torque marking and a slip-resistant grip would be useful. Making the grip comfortable and giving the wrench a polished appearance could also improve customer satisfaction.
 
-#### 2. Additional Information, Knowledge, and Skills Needed
+#### 2.
 
 Additional information I would need includes manufacturing and shipping costs, the appropriate sequence of machining and heat treatment, and the required manufacturing tolerances. I would also need to understand the safety guidelines and testing requirements associated with selling this type of product.
 
-#### 3. How I Would Acquire the Required Knowledge and Skills
+#### 3. 
 
 To obtain this information, I would consult engineering handbooks and standards related to heat treatment and machining. I would also speak with machinists, engineers working on similar products, and material suppliers. Visiting a machine shop that works with the same material or manufactures similar tools would help me understand the actual production process and its limitations.
 
-#### 4. Importance of Lifelong Learning
+#### 4. 
 
 I think lifelong learning is essential for engineers because technology, materials, standards, and regulations are constantly changing. New projects also introduce unfamiliar problems that require new knowledge and skills. Engineering failures can have serious consequences for others, so continuing to learn is important to keeping people safe. I envision myself staying informed about new developments, taking time to learn unfamiliar topics, and reflecting on failures so that I can improve my future designs.
 
