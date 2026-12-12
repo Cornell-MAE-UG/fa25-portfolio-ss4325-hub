@@ -24,7 +24,7 @@ image: assets/images/wrench-final-normal-stress.png
 
 #### 1. Hand Calculation Results
 
-The baseline design is made from M42 steel with a rectangular handle of width of 0.45 in, thickness of 0.50 in, and distance of 16 in from the center of the drive to the load point. It has a square 3.8" drive thats 0.5" tall.
+The baseline design is made from M42 steel with a rectangular handle of width of 0.45 in, thickness of 0.50 in, and distance of 16 in from the center of the drive to the load point. The wrench has a square 3.8" drive that is 0.5" tall.
 
 ![Baseline torque wrench CAD model]({{ '/assets/images/wrench-baseline-cad.png' | relative_url }})
 
@@ -105,17 +105,17 @@ I selected D6AC quenched and tempered steel because it had higher fracture tough
 Granta provided ranges for the material properties. I used the upper bound of Young's modulus, the lower bounds of the strength properties, fracture toughness and fatigue strength, and the midpoint of Poisson's ratio and density to be conservative with the requirements. 
 
 #### Material Properties
-| Material property | D6AC design value |
-| --- | ---: |
+
+| Material Property | D6AC |
+|-------------------|-------------------|
 | Young's modulus | 30.5 × 10⁶ psi |
 | Poisson's ratio | 0.3275 |
-| Tensile strength input used in MATLAB | 220 ksi |
+| Tensile strength | 220 ksi |
 | Fracture toughness | 56.4 ksi√in |
-| Fatigue strength (100,000 cycles, R = −1) | 122 ksi |
+| Fatigue strength (10⁵ cycles, R = −1) | 122 ksi |
 | Density | 0.285 lb/in³ |
-| Average material price | $0.7915/lb |
+| Average material price | \$0.7915/lb |
 
-<br>
 
 **MATLAB Design iterations**
 
@@ -185,7 +185,7 @@ The maximum stress along this path was 58.689 ksi, approximately 5.8% below the 
 
 Using the maximum absolute normal stress of 65.384 ksi from the initial FEM contour, I repeated safety factor calculations.
 
-| Criterion | Hand calculation | Initial FEM normal-stress estimate | Required |
+| Criterion | Hand calculation | FEM | Required |
 | --- | ---: | ---: | ---: |
 | Deflection (in) | 1.0250 | 1.0389 (converged deformation) | ≥ 1 |
 | Strength SF | 3.53 | 3.36 | ≥ 2 |
