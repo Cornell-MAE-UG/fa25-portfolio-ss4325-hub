@@ -26,7 +26,7 @@ image: assets/images/wrench-final-normal-stress.png
 
 #### 1. Hand Calculation Results
 
-The baseline design is made from M42 steel with a rectangular handle of width of 0.45 in, thickness of 0.50 in, and distance of 16 in from the center of the drive to the load point. The wrench has a square 3.8" drive that is 0.5" tall.
+The baseline design is made from M42 steel with a rectangular handle of width of 0.45 in, thickness of 0.50 in, and distance of 16 in from the center of the drive to the load point. The wrench has a square 3/8" drive that is 0.5" tall.
 
 ![Baseline torque wrench CAD model]({{ '/assets/images/wrench-baseline-cad.png' | relative_url }})
 
