@@ -1,98 +1,120 @@
 ---
 layout: project
-title: Passive SLF Pre-harvest Trap for NYS Industrial Vineyards
-description: Team Buzzkill — Cornell CALS Extension / E&J Gallo Winery / National Grape
-technologies: [Prototyping, Acoustics, Chemical Lures, Integrated Design]
+title: Systems Final Project Dissection
+description: 
+technologies: MATLAB, State-Space Modeling, Linearization, Transfer Functions, Stability Analysis, Frequency Response Analysis, and Feedback Control 
 image: assets/images/killflies.jpeg
 ---
 
-For this project, we are developing a **passive, pre-harvest trap** to help **New York State industrial vineyards** keep harvested grapes clear of **spotted lanternflies (SLFs)** while minimizing additional labor.
+## Project Overview
+
+For our MAE 3260 (System Dynamics) final project, we dissected and developed a dynamic model of a Sphero SPRK+ spherical robot. Our goal was to understand its internal driving mechanism, characterize its open-loop response, and develop a feedback controller to improve its performance.
+
 
 ---
 
-## Problem Statement
+## <a id="Dissection"></a>Mechanical Dissection
 
-New York State farmers are trying to keep harvested grapes clear of spotted lanternflies (SLFs) in industrial vineyards, but they lack the human labor. Since a large amount of grapes are machine-harvested as **juice/must**, it is hard to remove SLFs post-harvest without **yield loss** or **contamination**. Hence, we choose to **lure and capture SLFs pre-harvest** with a **modular trap design**.
+The Sphero consists of a spherical outer shell and an internal two-wheeled carriage. Two DC motors drive the wheels against the inner surface of the shell, causing the robot to roll. The offset center of mass of the carriage produces a gravitational restoring torque, resulting in pendulum-like dynamics.
 
----
-
-## Impact
-
-Passively removing SLFs:
-
-- lowers the **labor burden** on vineyard operators,
-- protects **grape quality** by limiting SLFs’ access to vines,
-- reduces **reproduction**, compounding benefits over the season.
+![Sphero Dissection]({{ site.baseurl }}/assets/images/sphero-dissection.png)
 
 ---
 
-## Proposed Direction
+## <a id="Modeling"></a>System Modeling
 
-### Primary Concept: 60 Hz + Methyl Salicylate Trap
+My primary responsibility was implementing the linearized governing equations in MATLAB and analyzing the open-loop dynamic response of the Sphero.
 
-A single station that uses **two attraction cues** and a **contained capture mechanism**.
+Using measurements obtained from the dissection and estimated motor properties, I developed a state-space model relating motor input voltage to the robot's position, velocity, and internal carriage angle.
 
-**What it is:**  
-A modular trap combining a battery-powered **60 Hz tone** and **methyl salicylate diffusion** to attract SLFs into a **sealed chamber** with **replaceable sticky panels**.
+| Parameter | Value |
+|---|---:|
+| Shell mass | 42 g |
+| Carriage mass | 139 g |
+| Shell radius | 36.5 mm |
+| Gear reduction | 5.429 |
+| Carriage COM offset | 0.01 m |
+| Carriage inertia | 6.52 × 10⁻⁵ kg·m² |
+| Motor resistance | 5.825 Ω |
+| Motor torque constant | 0.00737 Nm/A |
+| Back-EMF constant | 0.00737 Vs/rad |
+| Motor inductance | 0.1 mH |
 
----
-
-## How It Would Be Used
-
-- Mount at **canopy height** near edges/hotspots  
-- Run the **chemical dispersion** and **oscillations** during peak activity  
-- Swap the **lure container** on schedule  
-- Replace **sticky panels** when full and redeploy as hotspots shift  
-
----
-
-## Why It’s Better Than the Status Quo
-
-It attempts to:
-
-- reduce **manual labor**,  
-- prevent product contamination by acting **pre-harvest**,  
-- minimize environmental disruption by acting **locally**.
+Since the Sphero was nonfunctional, the electrical parameters were estimated using the datasheet of a comparable brushed DC motor. Mechanical damping was neglected in the initial model, with damping introduced through motor back-EMF.
 
 ---
 
-## End-of-Semester Proof-of-Concept
+## <a id="StepResponse"></a>Open-Loop Step Response
 
-We will **3D-print an enclosure** integrating:
+I applied a 0.1 V step input to both motors to investigate the transient and steady-state behavior while maintaining the small-angle approximation.
 
-- (1) **tone generator**,  
-- (2) **lure diffuser**,  
-- (3) **sealed capture volume** with quick-swap panels and an access lid.
+![Open Loop Step Response]({{ site.baseurl }}/assets/images/sphero-step-response.png)
 
-Field testing may be limited by SLF availability, but **subsystem function and performance will be tested**.
+The internal carriage initially oscillates between approximately ±4 degrees before returning to its equilibrium position. The robot eventually reaches a constant velocity, while its position continues to increase.
 
----
-
-## Key Risks / Unknowns
-
-- **Dose** — Decide practical methyl salicylate concentration and expected capture rates via research & benchmarking.  
-- **Weather** — Wind/rain may threaten device performance; bench-test weather-resilience.  
-- **Coverage** — Determine trap arrangement; compare geometric distributions and choose the most efficient.
+| Performance Metric | Result |
+|---|---:|
+| Input voltage | 0.1 V |
+| Steady-state velocity | 0.0279 m/s |
+| Velocity overshoot | 59% |
+| Settling time | 3.94 s |
+| Dominant time constant | 1.08 s |
 
 ---
 
-## Questions for the Client
+## <a id="Stability"></a>Stability and Pole Analysis
 
-1. **Will non-target insects be attracted by methyl salicylate in NYS vineyards?**  
-   *Decision affected:* If so, we may need to remove the methyl salicylate module.
+I calculated the eigenvalues of the state-space matrix and plotted the system poles using the MATLAB Control System Toolbox.
 
-2. **What SLF reduction is economically meaningful for industrial vineyards?**  
-   *Decision affected:* The required minimum density and cost of traps to maintain and manufacture.
+![Pole Zero Map]({{ site.baseurl }}/assets/images/sphero-poles.png)
 
-3. **Are industrial vineyards in NYS equipped with chemical disposal facilities?**  
-   *Decision affected:* We may need to reconsider disposal and trap materials.
+| Pole | Time Constant (s) |
+|---|---:|
+| 0 | ∞ |
+| -0.929 ± 7.37j | 1.08 |
+| -75.7 | 0.0132 |
+| -5.82 × 10⁴ | 1.72 × 10⁻⁵ |
+
+The dominant complex conjugate poles correspond to a natural frequency of 7.43 rad/s and a damping ratio of 0.125, confirming that the carriage behaves like a lightly damped pendulum.
+
+All nonzero poles have negative real components, indicating that the velocity and carriage oscillations decay over time. The pole at the origin corresponds to the integration of velocity into position.
+
+---
+
+## <a id="FrequencyResponse"></a>Frequency Response
+
+I generated Bode plots to investigate the relationship between motor input frequency, translational position, and carriage angle.
+
+![Frequency Response]({{ site.baseurl }}/assets/images/sphero-bode.png)
+
+The position response exhibits larger displacements at lower frequencies, with a sharp drop in magnitude near 22 rad/s. The carriage response peaks near 7.4 rad/s, consistent with the natural frequency obtained from the pole analysis.
+
+---
+
+## <a id="FeedbackControl"></a>Feedback Control
+
+Using the open-loop results, our team developed a PID velocity controller through pole matching to improve speed tracking and reduce carriage oscillations.
+
+![Open vs Closed Loop Response]({{ site.baseurl }}/assets/images/sphero-closed-loop.png)
+
+| Performance Metric | Open Loop | Closed Loop |
+|---|---:|---:|
+| Velocity settling time | 3.94 s | 1.4 s |
+| Maximum carriage inclination | Approximately 4° | Approximately 2° |
+
+The simulated controller reduced the settling time by approximately 64% and significantly reduced carriage oscillations.
+
+---
+
+## <a id="Reflection"></a>Reflection
+
+Through this project, I gained experience translating governing equations into a computational model and using step responses, pole analysis, and frequency responses to characterize a physical system. It was particularly interesting to see how the mechanical design of the internal carriage directly influenced the dynamic response and control requirements.
+
+Since the robot was nonfunctional, the model could not be experimentally validated. Further work would involve measuring the actual motor parameters and comparing the simulated response with experimental results.
 
 ---
 
 ## References
 
-- Rohde, Barukh B., Miriam F. Cooperband, Isaiah Canlas, and Richard W. Mankin. “Evidence of Receptivity to Vibroacoustic Stimuli in the Spotted Lanternfly *Lycorma Delicatula* (Hemiptera: Fulgoridae).” *Journal of Economic Entomology* 115, no. 6 (2022): 2116–20.  
-  <https://doi.org/10.1093/jee/toac167>
-
-- Cooperband, Miriam F., Jacob Wickham, Kaitlin Cleary, et al. “Discovery of Three Kairomones in Relation to Trap and Lure Development for Spotted Lanternfly (Hemiptera: Fulgoridae).” *Journal of Economic Entomology* 112, no. 2 (2019): 671–82.  
-  <https://doi.org/10.1093/jee/toy412>
+- [Mabuchi Motor – FF-130SH-14230 Motor Specifications](https://product.mabuchi-motor.com/detail.html?id=25)
+- [MATLAB Control System Toolbox Documentation](https://www.mathworks.com/help/control/)
