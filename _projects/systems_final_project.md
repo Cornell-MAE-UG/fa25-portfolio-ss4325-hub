@@ -3,7 +3,7 @@ layout: project
 title: Systems Final Project Dissection
 description: 
 technologies: MATLAB, State-Space Modeling, Linearization, Transfer Functions, Stability Analysis, Frequency Response Analysis, and Feedback Control 
-image: assets/images/killflies.jpeg
+image: assets/images/sphero-dissection.png
 ---
 
 ## Project Overview
